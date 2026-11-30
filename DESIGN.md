@@ -1,8 +1,8 @@
-# Cobalt studio
+# Slate Blue
 
 ## Approved direction
 
-A personal profile with a cobalt identity banner, stable large name, and three paths joining into one. The paths represent desktop software, integrations, and web work. This direction and the short non-looping introduction were selected by the user.
+A personal profile with a slate-blue identity banner, stable large name, and three paths joining into one. The paths represent desktop software, integrations, and web work. The user selected the Slate Blue palette after reviewing the original cobalt banner; the short non-looping introduction remains part of the approved direction.
 
 ## Audience and scene
 
@@ -10,7 +10,7 @@ A developer opens the profile on a phone in daylight or a laptop in a dim room a
 
 ## Color strategy
 
-Committed cobalt in the banner; GitHub's native theme handles the reading surface. Banner background #1746C8, primary ink #F5F7FF. The light composition adds a #EDF2FF inset, and the dark composition adds a #111E46 inset. Cobalt carries identity; the three paths explain the project's range without unrelated decoration.
+Restrained slate blue in the banner; GitHub's native theme handles the reading surface. Banner background #18263D, primary ink #F4F7FF. The light composition adds a #DDE8F8 inset with #18263D paths, and the dark composition adds a #22334F inset with #AFC5FF paths. The muted background integrates with GitHub's dark surface while the pale name remains the focal point. The three paths explain the project's range without unrelated decoration.
 
 ## Typography
 

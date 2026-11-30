@@ -6,8 +6,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "assets" / "profile"
-COBALT = "#1746C8"
-INK = "#F5F7FF"
+BACKGROUND = "#18263D"
+INK = "#F4F7FF"
 
 
 def curve(points, count=100):
@@ -24,7 +24,7 @@ def curve(points, count=100):
 def artwork(mobile, dark, progress, font_path):
     width, height = (480, 240) if mobile else (960, 300)
     scale = 2
-    image = Image.new("RGB", (width * scale, height * scale), COBALT)
+    image = Image.new("RGB", (width * scale, height * scale), BACKGROUND)
     draw = ImageDraw.Draw(image)
 
     def box(coords, fill, radius=0):
@@ -39,7 +39,7 @@ def artwork(mobile, dark, progress, font_path):
     assert x + bounds[2] <= (456 if mobile else 595) * scale
     draw.text((x, y), name, font=font, fill=INK, anchor="lt")
     panel = (24, 106, 456, 216) if mobile else (627, 24, 936, 276)
-    box(panel, "#111E46" if dark else "#EDF2FF", 16)
+    box(panel, "#22334F" if dark else "#DDE8F8", 16)
     x0, y0, x1, y1 = panel
     panel_width, panel_height = x1 - x0, y1 - y0
     paths = []
@@ -51,7 +51,7 @@ def artwork(mobile, dark, progress, font_path):
             (x0 + panel_width * 0.87, y0 + panel_height * 0.5),
         ]
         paths.append(curve([(x * scale, y * scale) for x, y in points]))
-    path_color = "#95B5FF" if dark else COBALT
+    path_color = "#AFC5FF" if dark else BACKGROUND
     for index, path in enumerate(paths):
         amount = min(1, max(0, (progress - index * 0.12) / 0.76))
         amount = 1 - (1 - amount) ** 4
