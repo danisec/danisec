@@ -62,6 +62,4 @@ My web portfolio, built with Next.js and Tailwind CSS.
 
 ## Contact
 
-I'm open to conversations about front-end, full-stack development, and product engineering.
-
-[LinkedIn](https://linkedin.com/in/dani-aprilyanto) · [X](https://x.com/dani_tsx) · [Instagram](https://instagram.com/dann.dev)
+For collaboration or project inquiries, email [hello@daniaprilyanto.my.id](mailto:hello@daniaprilyanto.my.id).
