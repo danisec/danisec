@@ -8,7 +8,6 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "assets" / "profile"
 COBALT = "#1746C8"
 INK = "#F5F7FF"
-SECONDARY = "#D7E2FF"
 
 
 def curve(points, count=100):
@@ -23,7 +22,7 @@ def curve(points, count=100):
 
 
 def artwork(mobile, dark, progress, font_path):
-    width, height = (480, 280) if mobile else (960, 300)
+    width, height = (480, 240) if mobile else (960, 300)
     scale = 2
     image = Image.new("RGB", (width * scale, height * scale), COBALT)
     draw = ImageDraw.Draw(image)
@@ -32,15 +31,14 @@ def artwork(mobile, dark, progress, font_path):
         coords = tuple(round(n * scale) for n in coords)
         draw.rounded_rectangle(coords, radius=radius * scale, fill=fill)
 
-    def text(x, y, value, size, color=INK):
-        font = ImageFont.truetype(font_path, size * scale)
-        draw.text((x * scale, y * scale), value, font=font, fill=color, stroke_width=0)
-
-    text(24 if mobile else 48, 36 if mobile else 54, "Dani", 50 if mobile else 68)
-    text(24 if mobile else 48, 103 if mobile else 133, "Aprilyanto", 50 if mobile else 68)
-    if not mobile:
-        text(51, 244, "@danisec", 18, SECONDARY)
-    panel = (342, 22, 458, 258) if mobile else (627, 24, 936, 276)
+    font = ImageFont.truetype(font_path, (44 if mobile else 58) * scale)
+    name = "Dani Aprilyanto"
+    bounds = draw.textbbox((0, 0), name, font=font, anchor="lt")
+    x = (24 if mobile else 48) * scale
+    y = 30 * scale if mobile else (height * scale - bounds[3]) // 2
+    assert x + bounds[2] <= (456 if mobile else 595) * scale
+    draw.text((x, y), name, font=font, fill=INK, anchor="lt")
+    panel = (24, 106, 456, 216) if mobile else (627, 24, 936, 276)
     box(panel, "#111E46" if dark else "#EDF2FF", 16)
     x0, y0, x1, y1 = panel
     panel_width, panel_height = x1 - x0, y1 - y0

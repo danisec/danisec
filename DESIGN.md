@@ -10,11 +10,11 @@ A developer opens the profile on a phone in daylight or a laptop in a dim room a
 
 ## Color strategy
 
-Committed cobalt in the banner; GitHub's native theme handles the reading surface. Banner background #1746C8, primary ink #F5F7FF, supporting ink #D7E2FF. The light composition adds a #EDF2FF inset, and the dark composition adds a #111E46 inset. Cobalt carries identity; the three paths explain the project's range without unrelated decoration.
+Committed cobalt in the banner; GitHub's native theme handles the reading surface. Banner background #1746C8, primary ink #F5F7FF. The light composition adds a #EDF2FF inset, and the dark composition adds a #111E46 inset. Cobalt carries identity; the three paths explain the project's range without unrelated decoration.
 
 ## Typography
 
-Use DejaVu Sans Bold in raster artwork as a sturdy engraved-nameplate reference, with large stable name text. README text uses GitHub's own typography so links, zoom, and accessibility follow the platform. Do not embed small descriptive text into the banner.
+Use DejaVu Sans Bold in raster artwork as a sturdy engraved-nameplate reference. Display “Dani Aprilyanto” on one stable line with no username. Keep the motif beside the name on desktop and below it on mobile so the full name stays readable. README text uses GitHub's own typography so links, zoom, and accessibility follow the platform. Do not embed small descriptive text into the banner.
 
 ## Layout
 
