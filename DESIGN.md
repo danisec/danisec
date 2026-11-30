@@ -18,7 +18,7 @@ Use DejaVu Sans Bold in raster artwork as a sturdy engraved-nameplate reference,
 
 ## Layout
 
-Banner, short introduction, selected projects, technologies, activity, and contact. Give eQuran a real screenshot and more space; use readable text for supporting projects. Avoid layout tables so project descriptions reflow at narrow widths.
+Banner, short introduction, selected projects, technologies, activity, and contact. Present projects as readable text with descriptions and direct links. Avoid layout tables so project descriptions reflow at narrow widths.
 
 ## Motion
 
@@ -26,4 +26,4 @@ ENERGY 2 / RHYTHM 2 / MOTION 1. Reveal only the three paths over approximately 2
 
 ## Assets and constraints
 
-Store banner GIF/PNG variants and the real eQuran screenshot under assets/profile. Use GIF for finite motion, not SVG scripting. A local GitHub-style preview is an approximation; final GitHub rendering remains a separate publishing check. Native image-generation probes are skipped because the final visual is a deterministic path drawing, not a generated illustration.
+Store banner GIF/PNG variants under assets/profile. Use GIF for finite motion, not SVG scripting. A local GitHub-style preview is an approximation; final GitHub rendering remains a separate publishing check. Native image-generation probes are skipped because the final visual is a deterministic path drawing, not a generated illustration.

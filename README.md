@@ -23,10 +23,6 @@ I build web apps with React, Next.js, and Laravel. My recent projects also inclu
 
 A desktop Qur'an reader with six reciters, on-device translation and tafsir narration in Indonesian and English, and cached audio. Includes a command-line player.
 
-<a href="https://github.com/danisec/eQuran">
-  <img src="assets/profile/equran-reader.png" alt="eQuran desktop reader showing Surah Al-Isra, verse translations, and playback controls." width="100%" loading="lazy">
-</a>
-
 **Rust · Tauri**
 
 [Source code](https://github.com/danisec/eQuran) · [Desktop releases](https://github.com/danisec/eQuran/releases/latest)
