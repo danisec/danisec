@@ -60,5 +60,3 @@ A read-only MCP server for Genshin Impact Battle Chronicle data. Connect it to O
 </a>
 
 For collaboration or project inquiries, email [hello@daniaprilyanto.my.id](mailto:hello@daniaprilyanto.my.id).
-
-<sub>Tech logos from [Simple Icons](https://simpleicons.org) (CC0). Trademarks belong to their owners.</sub>
