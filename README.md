@@ -5,7 +5,7 @@
 
 # Hi, I'm Dani.
 
-Full-stack web developer based in Tangerang Selatan, Indonesia. I build web apps with Laravel, React, and Next.js, including school systems for academic reporting and teacher appraisal. Lately I also build desktop software in Rust and MCP servers for AI tools.
+Full-stack web developer based in Jakarta, Indonesia. I build web apps with Laravel, React, and Next.js, including school systems for academic reporting and teacher appraisal. Lately I also build desktop software in Rust and MCP servers for AI tools.
 
 [Portfolio](https://daniaprilyanto.my.id) · [Resume](https://daniaprilyanto.my.id/resume) · [LinkedIn](https://linkedin.com/in/dani-aprilyanto)
 
