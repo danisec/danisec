@@ -1,6 +1,6 @@
 <picture>
   <source media="(max-width: 600px)" srcset="assets/profile/banner-mobile.png">
-  <img src="assets/profile/banner.png" alt="Dani Aprilyanto (ダニ・アプリルヤント), Tangerang Selatan, Indonesia. Stack: JavaScript, TypeScript, React, Next.js, Tailwind CSS, PHP, Laravel, Python, Rust, Tauri." width="100%">
+  <img src="assets/profile/banner.png" alt="Dani Aprilyanto (ダニ・アプリルヤント), Jakarta, Indonesia. Stack: JavaScript, TypeScript, React, Next.js, Tailwind CSS, PHP, Laravel, Python, Rust, Tauri." width="100%">
 </picture>
 
 # Hi, I'm Dani.
