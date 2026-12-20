@@ -1,55 +1,45 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/profile/banner-mobile-dark.png">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/profile/banner-mobile-light.png">
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/banner-dark.png">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/banner-light.png">
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/profile/banner-mobile-dark.gif">
-  <source media="(max-width: 600px)" srcset="assets/profile/banner-mobile-light.gif">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile/banner-dark.gif">
-  <img src="assets/profile/banner-light.gif" alt="Dani Aprilyanto. Three paths meet, representing desktop apps, integrations, and the web." width="100%">
+  <source media="(max-width: 600px)" srcset="assets/profile/banner-mobile.png">
+  <img src="assets/profile/banner.png" alt="Dani Aprilyanto (ダニ・アプリルヤント), Tangerang Selatan, Indonesia. Stack: JavaScript, TypeScript, React, Next.js, Tailwind CSS, PHP, Laravel, Python, Rust, Tauri." width="100%">
 </picture>
-
-<sub><a href="assets/profile/banner-light.png">Static banner</a></sub>
 
 # Hi, I'm Dani.
 
-I build web apps with React, Next.js, and Laravel. My recent projects also include a desktop Qur'an reader and an MCP integration for Genshin Impact.
+Full-stack web developer based in Tangerang Selatan, Indonesia. I build web apps with Laravel, React, and Next.js, including school systems for academic reporting and teacher appraisal. Lately I also build desktop software in Rust and MCP servers for AI tools.
 
-[Visit my portfolio](https://daniaprilyanto.my.id) · [Find me on LinkedIn](https://linkedin.com/in/dani-aprilyanto)
+[Portfolio](https://daniaprilyanto.my.id) · [Resume](https://daniaprilyanto.my.id/resume) · [LinkedIn](https://linkedin.com/in/dani-aprilyanto)
 
-## Selected projects
+## Selected projects <sub>作品</sub>
 
-### [eQuran](https://github.com/danisec/eQuran)
+<a href="https://github.com/danisec/eQuran">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/profile/project-equran-mobile.png">
+    <img src="assets/profile/project-equran.png" alt="eQuran, built with Rust and Tauri." width="100%">
+  </picture>
+</a>
 
 A desktop Qur'an reader with six reciters, on-device translation and tafsir narration in Indonesian and English, and cached audio. Includes a command-line player.
 
-**Rust · Tauri**
-
 [Source code](https://github.com/danisec/eQuran) · [Desktop releases](https://github.com/danisec/eQuran/releases/latest)
 
-### [hoyolab-mcp](https://github.com/danisec/hoyolab-mcp)
+<a href="https://github.com/danisec/hoyolab-mcp">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/profile/project-hoyolab-mcp-mobile.png">
+    <img src="assets/profile/project-hoyolab-mcp.png" alt="hoyolab-mcp, built with Python and MCP." width="100%">
+  </picture>
+</a>
 
 A read-only MCP server for Genshin Impact Battle Chronicle data. Connect it to Open WebUI, Claude Code, Codex, or OpenCode to ask about your account's progress. An unofficial project, independent of HoYoverse.
 
-**Python · MCP**
-
 [Source code and setup](https://github.com/danisec/hoyolab-mcp)
 
-### [Personal portfolio](https://daniaprilyanto.my.id)
-
-My web portfolio, built with Next.js and Tailwind CSS.
-
-**TypeScript · Next.js · Tailwind CSS**
-
-[Visit the website](https://daniaprilyanto.my.id) · [Source code](https://github.com/danisec/portofolio)
-
-## Technologies
+## Technologies <sub>技術</sub>
 
 - **Web:** JavaScript, TypeScript, React, Next.js, Tailwind CSS
 - **Backend:** PHP, Laravel, Python
 - **Desktop:** Rust, Tauri
 
-## Activity
+## Activity <sub>活動</sub>
 
 <a href="https://github.com/danisec?tab=overview">
   <picture>
@@ -60,6 +50,15 @@ My web portfolio, built with Next.js and Tailwind CSS.
 
 [Contribution overview](https://github.com/danisec?tab=overview) · [All public repositories](https://github.com/danisec?tab=repositories)
 
-## Contact
+## Contact <sub>連絡</sub>
+
+<a href="mailto:hello@daniaprilyanto.my.id">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/profile/contact-mobile.png">
+    <img src="assets/profile/contact.png" alt="Email hello@daniaprilyanto.my.id" width="100%">
+  </picture>
+</a>
 
 For collaboration or project inquiries, email [hello@daniaprilyanto.my.id](mailto:hello@daniaprilyanto.my.id).
+
+<sub>Tech logos from [Simple Icons](https://simpleicons.org) (CC0). Trademarks belong to their owners.</sub>

@@ -1,29 +1,41 @@
-# Slate Blue
+# Slate Editorial
 
 ## Approved direction
 
-A personal profile with a slate-blue identity banner, stable large name, and three paths joining into one. The paths represent desktop software, integrations, and web work. The user selected the Slate Blue palette after reviewing the original cobalt banner; the short non-looping introduction remains part of the approved direction.
+A calm, typographic profile in the existing slate-blue identity with one Japanese editorial accent. The banner shows the name, location, and the real tech stack as official monochrome logos. The katakana name runs vertically along the right edge, like the spine of a manga volume. Project cards carry each project's real identity: the eQuran app icon and the MCP mark. Decorative effects (halftone, speed lines, stamps, episode numbers, accent bars, motion) were tried and removed to keep the page quiet and credible.
 
 ## Audience and scene
 
-A developer opens the profile on a phone in daylight or a laptop in a dim room and scans for a relevant repository. Follow the reader's GitHub theme rather than forcing one background throughout the profile.
+A developer or recruiter opens the profile on a phone in daylight or a laptop in a dim room and scans for who Dani is, what Dani builds, and a relevant repository. The artwork uses one dark slate surface that reads on both GitHub themes, so there is a single set of images instead of light and dark variants.
 
-## Color strategy
+## Color
 
-Restrained slate blue in the banner; GitHub's native theme handles the reading surface. Banner background #18263D, primary ink #F4F7FF. The light composition adds a #DDE8F8 inset with #18263D paths, and the dark composition adds a #22334F inset with #AFC5FF paths. The muted background integrates with GitHub's dark surface while the pale name remains the focal point. The three paths explain the project's range without unrelated decoration.
+- Surface #18263D, raised tile #22334F, hairline #2E4263
+- Primary ink #F4F7FF, secondary ink #AFC5FF, logo ink #E6EDFF
+- Text contrast on the surface: #F4F7FF is 14.2:1, #E6EDFF is 13.0:1, and #AFC5FF is 8.9:1 (all pass WCAG AAA).
+- GitHub's own theme handles the reading surface around the images.
 
 ## Typography
 
-Use DejaVu Sans Bold in raster artwork as a sturdy engraved-nameplate reference. Display “Dani Aprilyanto” on one stable line with no username. Keep the motif beside the name on desktop and below it on mobile so the full name stays readable. README text uses GitHub's own typography so links, zoom, and accessibility follow the platform. Do not embed small descriptive text into the banner.
+- Display: Noto Sans CJK JP Black for the name, project titles, and the contact email.
+- Supporting text and katakana: Noto Sans CJK JP Medium or Bold.
+- Metadata (repo paths, chips): JetBrains Mono Medium.
+- README body text stays Markdown so links, zoom, search, and screen readers follow GitHub.
 
 ## Layout
 
-Banner, short introduction, selected projects, technologies, activity, and contact. Present projects as readable text with descriptions and direct links. Avoid layout tables so project descriptions reflow at narrow widths.
+Banner, introduction, selected projects, technologies, activity, and contact. Each project is a linked card image followed by a Markdown description and text links. Section headings carry a small kanji label in `<sub>` (作品, 技術, 活動, 連絡). No layout tables, so content reflows at narrow widths.
 
-## Motion
+## Artwork
 
-ENERGY 2 / RHYTHM 2 / MOTION 1. Reveal only the three paths over approximately 2.4 seconds, once. Name and background stay visible throughout. Retain the final frame. Provide static PNG alternatives selected through picture sources, plus an explicit static-banner link.
+| File | Size (2x) | Use |
+| --- | --- | --- |
+| `banner.png` / `banner-mobile.png` | 1920×600 / 960×480 | Profile header |
+| `project-*.png` / `project-*-mobile.png` | 1920×400 / 960×288 | Project card, linked to its repository |
+| `contact.png` / `contact-mobile.png` | 1920×288 / 960×256 | Contact card, linked to `mailto:` |
 
-## Assets and constraints
+Every image is static PNG under 50 KB. `<picture>` serves the mobile composition at `max-width: 600px`. Tech logos come from Simple Icons (CC0); trademarks belong to their owners.
 
-Store banner GIF/PNG variants under assets/profile. Use GIF for finite motion, not SVG scripting. A local GitHub-style preview is an approximation; final GitHub rendering remains a separate publishing check. Native image-generation probes are skipped because the final visual is a deterministic path drawing, not a generated illustration.
+## Source
+
+The design source is `design/profile.figcraft` (FigCraft). Pages: Components (Logo variant set, Tile, Chip, Project card, Project card / Mobile), Assets (export frames), and Preview · GitHub (dark and light mockups). Export each Assets frame at 2x into `assets/profile/`, then run `python3 scripts/verify-profile.py`.

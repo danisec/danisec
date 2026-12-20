@@ -2,40 +2,51 @@ import json
 import re
 from pathlib import Path
 
-from PIL import Image, ImageChops
+from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[1]
 readme = (ROOT / "README.md").read_text()
 assets = ROOT / "assets" / "profile"
+
+# Expected 2x export sizes from design/profile.figcraft.
+SIZES = {
+    "banner.png": (1920, 600),
+    "banner-mobile.png": (960, 480),
+    "project-equran.png": (1920, 400),
+    "project-equran-mobile.png": (960, 288),
+    "project-hoyolab-mcp.png": (1920, 400),
+    "project-hoyolab-mcp-mobile.png": (960, 288),
+    "contact.png": (1920, 288),
+    "contact-mobile.png": (960, 256),
+}
+MAX_BYTES = 50_000
+
 report = []
+for name, size in SIZES.items():
+    path = assets / name
+    assert path.is_file(), f"Missing artwork: {name}"
+    image = Image.open(path)
+    assert image.size == size, f"{name}: expected {size}, got {image.size}"
+    assert path.stat().st_size < MAX_BYTES, f"{name}: over {MAX_BYTES} bytes"
+    report.append(f"{name}: {size[0]}x{size[1]}, {path.stat().st_size} bytes")
 
-for filename in sorted(assets.glob("*.gif")):
-    image = Image.open(filename)
-    assert "loop" not in image.info, f"Unexpected repeat: {filename.name}"
-    region = (0, 0, 480, 100) if "mobile" in filename.name else (0, 0, 610, 300)
-    initial = image.convert("RGB").crop(region)
-    duration = 0
-    for index in range(image.n_frames):
-        image.seek(index)
-        duration += image.info.get("duration", 0)
-        current = image.convert("RGB").crop(region)
-        assert ImageChops.difference(initial, current).getbbox() is None, filename.name
-    assert duration == 2400, f"Unexpected duration: {filename.name}"
-    static = Image.open(filename.with_suffix(".png"))
-    assert image.size == static.size
-    name_pixels = static.convert("RGB").crop(region)
-    rows = [y for y in range(name_pixels.height) if any(min(name_pixels.getpixel((x, y))) > 230 for x in range(name_pixels.width))]
-    assert rows and max(rows) - min(rows) < 60, f"Name must occupy one line: {filename.name}"
-    assert filename.stat().st_size < 50_000
-    report.append(f"{filename.name}: once, {duration}ms, stable single-line identity, under 50KB")
+assert not list(assets.glob("*.gif")), "Artwork is static; remove GIFs"
+unused = {p.name for p in assets.glob("*.png")} - set(SIZES)
+assert not unused, f"Unlisted artwork: {sorted(unused)}"
 
-assert len(report) == 4
-for local in set(re.findall(r'(?:src|srcset|href)="(assets/[^"?#]+)', readme)):
+referenced = set(re.findall(r'(?:src|srcset|href)="(assets/[^"?#]+)', readme))
+for local in referenced:
     assert (ROOT / local).is_file(), f"Missing asset: {local}"
-assert "prefers-reduced-motion: reduce" in readme
-assert "(max-width: 600px)" in readme
+assert {f"assets/profile/{name}" for name in SIZES} <= referenced, "README must use every artwork file"
+
+for picture in re.findall(r"<picture>.*?</picture>", readme, re.S):
+    if "assets/profile/" in picture:
+        assert "(max-width: 600px)" in picture, "Each local picture needs a mobile source"
+for tag in re.findall(r"<img [^>]*>", readme):
+    assert re.search(r'alt="[^"]+"', tag), f"Image without alt text: {tag}"
+
 assert "<table" not in readme
 assert "—" not in readme
 assert not any(line.endswith(" ") for line in readme.splitlines())
-print(json.dumps({"artwork": report, "readme": "local assets exist; responsive and motion sources present; no layout tables or trailing spaces"}, indent=2))
+print(json.dumps({"artwork": report, "readme": "all artwork referenced with mobile sources and alt text; no layout tables or trailing spaces"}, indent=2))
